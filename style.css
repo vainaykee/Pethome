@@ -1,0 +1,363 @@
+/* =========================================
+   PetHome - Main Stylesheet
+   Sabhi pages yahi ek CSS file use karte hain
+   ========================================= */
+
+/* ---------- 1. Basic Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fdf8f3;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------- 2. Header / Navigation Bar ---------- */
+header {
+    background-color: #e8833a;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: white;
+    color: #e8833a;
+}
+
+/* ---------- 3. Hero Section (Home page banner) ---------- */
+.hero {
+    background-color: #ffe7d1;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #c4621c;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero .big-emoji {
+    font-size: 70px;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+    display: inline-block;
+    background-color: #e8833a;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn:hover {
+    background-color: #c4621c;
+}
+
+.btn-outline {
+    background-color: white;
+    color: #e8833a;
+    border: 2px solid #e8833a;
+}
+
+.btn-outline:hover {
+    background-color: #e8833a;
+    color: white;
+}
+
+/* ---------- 5. Common Section ---------- */
+.section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section h2 {
+    text-align: center;
+    color: #c4621c;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.page-title {
+    background-color: #ffe7d1;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.page-title h1 {
+    color: #c4621c;
+}
+
+/* ---------- 6. Feature Boxes (Home page) ---------- */
+.features {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.feature-box {
+    background-color: white;
+    width: 300px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.feature-box .icon {
+    font-size: 45px;
+}
+
+.feature-box h3 {
+    margin: 10px 0;
+    color: #e8833a;
+}
+
+/* ---------- 7. Pet Cards ---------- */
+.pet-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pet-card {
+    background-color: white;
+    width: 240px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pet-card:hover {
+    transform: scale(1.03);
+}
+
+.pet-img {
+    background-color: #ffe7d1;
+    font-size: 80px;
+    text-align: center;
+    padding: 20px;
+}
+
+.pet-info {
+    padding: 15px;
+}
+
+.pet-info h3 {
+    color: #c4621c;
+    margin-bottom: 5px;
+}
+
+.pet-info p {
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e8833a;
+    color: white;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+/* ---------- 8. Forms (Login, Register, Post Pet) ---------- */
+.form-box {
+    background-color: white;
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #c4621c;
+    margin-bottom: 20px;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    border-color: #e8833a;
+    outline: none;
+}
+
+.form-box .btn {
+    width: 100%;
+    margin: 20px 0 0 0;
+}
+
+.form-box .small-text {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-box .small-text a {
+    color: #e8833a;
+}
+
+/* Registration - "Register As" radio options */
+.role-options {
+    display: flex;
+    gap: 10px;
+}
+
+.role-options label {
+    flex: 1;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.role-options input {
+    width: auto;
+}
+
+.role-options label:hover {
+    border-color: #e8833a;
+}
+
+/* ---------- 9. Search Page Filter Bar ---------- */
+.filter-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.filter-item {
+    flex: 1;
+    min-width: 160px;
+}
+
+.filter-item label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.filter-item input,
+.filter-item select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* ---------- 10. About Page ---------- */
+.about-text {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.about-text h3 {
+    color: #e8833a;
+    margin-bottom: 8px;
+}
+
+.about-text ul {
+    margin-left: 20px;
+}
+
+/* ---------- 11. Footer ---------- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* ---------- 12. Mobile Responsive ---------- */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    nav a {
+        margin: 0 3px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .role-options {
+        flex-direction: column;
+    }
+}

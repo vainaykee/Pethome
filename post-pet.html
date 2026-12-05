@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Pet - PetHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <div class="logo">🐾 PetHome</div>
+        <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="search.html">Search Pets</a>
+        <a href="post-pet.html" class="active">Post a Pet</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <div class="form-box">
+        <h2>Post a Pet for Adoption</h2>
+        <p style="text-align:center;">(Only for Foster users)</p>
+
+        <form action="search.html" method="post">
+
+            <label for="petName">Pet Name</label>
+            <input type="text" id="petName" name="petName" placeholder="Eg. Bruno" required>
+
+            <label for="type">Pet Type</label>
+            <select id="type" name="type" required>
+                <option value="">-- Select --</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="breed">Breed</label>
+            <input type="text" id="breed" name="breed" placeholder="Eg. Labrador">
+
+            <label for="age">Age</label>
+            <input type="text" id="age" name="age" placeholder="Eg. 2 Years" required>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label for="location">Location (City)</label>
+            <input type="text" id="location" name="location" placeholder="Eg. Delhi" required>
+
+            <label for="photo">Pet Photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+
+            <label for="about">About the Pet</label>
+            <textarea id="about" name="about" rows="4" placeholder="Write something about the pet"></textarea>
+
+            <button type="submit" class="btn">Post Pet</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PetHome | Made by BCA 2nd Year Student</p>
+    </footer>
+
+</body>
+</html>
