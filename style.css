@@ -361,3 +361,17 @@ footer {
         flex-direction: column;
     }
 }
+
+/* ---------- 13. Search Result Messages (used by script.js) ---------- */
+.result-count {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.no-result {
+    display: none;          /* JavaScript isko dikhata hai jab koi pet na mile */
+    text-align: center;
+    font-size: 18px;
+    color: #c4621c;
+    padding: 30px;
+}

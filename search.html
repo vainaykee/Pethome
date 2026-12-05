@@ -28,7 +28,7 @@
 
     <section class="section">
         <!-- Filter Box -->
-        <form class="filter-box" action="search.html" method="get">
+        <form class="filter-box" id="filterForm">
             <div class="filter-item">
                 <label for="petType">Pet Type</label>
                 <select id="petType" name="type">
@@ -63,12 +63,17 @@
 
             <div class="filter-item">
                 <button type="submit" class="btn">🔍 Search</button>
+                <button type="reset" class="btn btn-outline" id="resetBtn">Reset</button>
             </div>
         </form>
 
+        <!-- Result count + "no pet found" message (JavaScript fills these) -->
+        <p id="resultCount" class="result-count"></p>
+        <p id="noResult" class="no-result">😿 Sorry, no pet found. Try other filters.</p>
+
         <!-- Pet Results -->
         <div class="pet-list">
-            <div class="pet-card">
+            <div class="pet-card" data-type="Dog" data-age="young" data-location="Delhi">
                 <div class="pet-img">🐶</div>
                 <div class="pet-info">
                     <span class="tag">Dog</span>
@@ -79,7 +84,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Cat" data-age="young" data-location="Mumbai">
                 <div class="pet-img">🐱</div>
                 <div class="pet-info">
                     <span class="tag">Cat</span>
@@ -90,7 +95,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Dog" data-age="baby" data-location="Lucknow">
                 <div class="pet-img">🐕</div>
                 <div class="pet-info">
                     <span class="tag">Dog</span>
@@ -101,7 +106,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Cat" data-age="young" data-location="Delhi">
                 <div class="pet-img">🐈</div>
                 <div class="pet-info">
                     <span class="tag">Cat</span>
@@ -112,7 +117,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Dog" data-age="adult" data-location="Jaipur">
                 <div class="pet-img">🐶</div>
                 <div class="pet-info">
                     <span class="tag">Dog</span>
@@ -123,7 +128,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Cat" data-age="baby" data-location="Lucknow">
                 <div class="pet-img">🐱</div>
                 <div class="pet-info">
                     <span class="tag">Cat</span>
@@ -134,7 +139,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Other" data-age="young" data-location="Mumbai">
                 <div class="pet-img">🐇</div>
                 <div class="pet-info">
                     <span class="tag">Other</span>
@@ -145,7 +150,7 @@
                     <a href="login.html" class="btn">Adopt Me</a>
                 </div>
             </div>
-            <div class="pet-card">
+            <div class="pet-card" data-type="Dog" data-age="young" data-location="Pune">
                 <div class="pet-img">🐕</div>
                 <div class="pet-info">
                     <span class="tag">Dog</span>
@@ -164,5 +169,7 @@
         <p>&copy; 2026 PetHome | Made by BCA 2nd Year Student</p>
     </footer>
 
+    <!-- JavaScript for the search filter -->
+    <script src="script.js"></script>
 </body>
 </html>
