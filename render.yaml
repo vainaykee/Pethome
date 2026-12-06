@@ -1,0 +1,15 @@
+# Render.com Blueprint - PetHome ko live karne ki settings
+services:
+  - type: web
+    name: pethome
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DB_URL          # Aiven MySQL ka JDBC link (README dekho)
+        sync: false
+      - key: DB_USER         # Aiven ka user, jaise avnadmin
+        sync: false
+      - key: DB_PASSWORD     # Aiven ka password
+        sync: false

@@ -25,6 +25,23 @@ A simple pet adoption website (BCA 2nd year project).
 > The pages are `.jsp` files, so double-clicking them will NOT work. Always open them through `http://localhost:8080/...`.
 > If your MySQL root user has a password, write it in `WEB-INF/src/pethome/DB.java` and compile again (see below).
 
+## Put it live on the internet (Render.com + Aiven MySQL, free)
+Vercel cannot run Java (JSP/Tomcat), so the website is hosted on **Render** (runs the `Dockerfile`)
+and the database on **Aiven** (free online MySQL).
+
+1. **Database:** sign up at `aiven.io` → **Create service** → **MySQL** → **Free plan** → Create.
+   When it is *Running*, note **Host**, **Port**, **User** (`avnadmin`) and **Password**.
+2. **Website:** sign up at `render.com` with GitHub → **New +** → **Blueprint** → choose the `Pethome` repo.
+   Render reads `render.yaml` and asks for 3 values:
+   - `DB_URL` = `jdbc:mysql://HOST:PORT/defaultdb?sslMode=REQUIRED&characterEncoding=UTF-8`
+   - `DB_USER` = `avnadmin`
+   - `DB_PASSWORD` = the Aiven password
+3. Click **Apply**. After the build (5–10 min) the site is live at `https://pethome-xxxx.onrender.com/`.
+   On the first visit the tables and sample data are created automatically (from `database.sql`).
+
+Notes: the free Render plan sleeps after 15 minutes without visitors, so the first page can take ~1 minute.
+Uploaded photos are stored on the server's temporary disk and are lost when Render restarts the app.
+
 ## Compile the Java classes (only if you change a .java file)
 The compiled `.class` files are already in `WEB-INF/classes`, so this step is not needed to run the project.
 ```
@@ -43,7 +60,7 @@ Then restart Tomcat.
 | File | What it does |
 |------|--------------|
 | `database.sql` | Creates the database, the `users` and `pets` tables, and sample data |
-| `WEB-INF/src/pethome/DB.java` | Connects to MySQL with **JDBC** and runs SQL queries |
+| `WEB-INF/src/pethome/DB.java` | Connects to MySQL with **JDBC** and runs SQL queries (online: settings from `DB_URL`, `DB_USER`, `DB_PASSWORD`) |
 | `WEB-INF/src/pethome/Password.java` | Makes a secure **hash** of the password and checks it at login |
 | `WEB-INF/src/pethome/Util.java` | Small helpers: `safe()` (HTML escape), `clean()`, `petEmoji()`, `toInt()` |
 | `WEB-INF/classes/` | Compiled Java classes (`.class`) that Tomcat runs |
@@ -62,6 +79,7 @@ Then restart Tomcat.
 | `post-pet.jsp` | Foster posts a pet (with photo) and can delete their own posts |
 | `admin.jsp` | Admin panel – counts, all users, all pets, delete user / pet |
 | `style.css` | Design of all pages |
+| `Dockerfile`, `render.yaml` | Settings to put the website live on Render.com |
 | `uploads/` | Pet photos uploaded by fosters are saved here |
 
 ## Database tables

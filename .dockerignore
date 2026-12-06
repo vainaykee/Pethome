@@ -1,0 +1,6 @@
+.git
+docs
+Dockerfile
+.dockerignore
+README.md
+WEB-INF/src
