@@ -173,6 +173,7 @@ nav a.active {
 
 .pet-img {
     background-color: #ffe7d1;
+    height: 170px;
     font-size: 80px;
     text-align: center;
     padding: 20px;
@@ -362,16 +363,120 @@ footer {
     }
 }
 
-/* ---------- 13. Search Result Messages (used by script.js) ---------- */
+/* ---------- 13. Search Result Messages  ---------- */
 .result-count {
     font-weight: bold;
     margin-bottom: 15px;
 }
 
 .no-result {
-    display: none;          /* JavaScript isko dikhata hai jab koi pet na mile */
     text-align: center;
     font-size: 18px;
     color: #c4621c;
     padding: 30px;
+}
+
+/* ---------- 14. PHP pages: messages, tables, photos ---------- */
+
+/* Success / Error message box */
+.msg {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.msg-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.msg-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.msg a {
+    color: inherit;
+    font-weight: bold;
+}
+
+/* Small red Delete button */
+.btn-small {
+    padding: 5px 12px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+}
+
+.btn-danger:hover {
+    background-color: #b52b27;
+}
+
+/* Table (Admin panel, My Posted Pets) */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.data-table th,
+.data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #e8833a;
+    color: white;
+}
+
+.data-table a {
+    color: #c4621c;
+}
+
+/* Pet detail page table */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table th,
+.detail-table td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.detail-table th {
+    width: 35%;
+    color: #c4621c;
+}
+
+/* Uploaded pet photo */
+.pet-img img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.pet-detail .pet-img {
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.pet-detail .pet-img img {
+    height: 250px;
+}
+
+.filter-item .btn {
+    margin: 0 5px 0 0;
 }

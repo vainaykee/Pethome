@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - PetHome</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <!-- Header / Navigation Bar -->
-    <header>
-        <div class="logo">🐾 PetHome</div>
-        <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
-        <a href="search.html">Search Pets</a>
-        <a href="post-pet.html">Post a Pet</a>
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-        </nav>
-    </header>
+<?php
+// =========================================
+// about.php - About Page (sirf jaankari, database ka kaam nahi)
+// =========================================
+include "db.php";
+$pageTitle = "About Us";
+include "header.php";
+?>
 
     <div class="page-title">
         <h1>About PetHome</h1>
@@ -46,7 +32,7 @@
             <h3>👥 Types of Users</h3>
             <ul>
                 <li><b>Foster:</b> Takes care of pets and posts them for adoption.</li>
-                <li><b>Seeker:</b> Searches and adopts pets.</li>
+                <li><b>Seeker:</b> Searches pets and contacts the foster to adopt.</li>
                 <li><b>Admin:</b> Manages users and pet posts.</li>
             </ul>
         </div>
@@ -54,17 +40,13 @@
         <div class="about-text">
             <h3>💻 Technology Used</h3>
             <ul>
-                <li><b>HTML</b> - for the structure of the web pages.</li>
-                <li><b>CSS</b> - for the design, colors and layout.</li>
-                <li><b>JavaScript</b> - for the search filter (type, age, location).</li>
+                <li><b>HTML</b> - structure of the web pages (front-end).</li>
+                <li><b>CSS</b> - design, colors and layout (front-end).</li>
+                <li><b>PHP</b> - server side code: register, login, post pet, search (back-end).</li>
+                <li><b>MySQL</b> - database to store users and pets (back-end).</li>
+                <li><b>XAMPP</b> - to run Apache server and MySQL on the computer.</li>
             </ul>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 PetHome | Made by BCA 2nd Year Student</p>
-    </footer>
-
-</body>
-</html>
+<?php include "footer.php"; ?>
