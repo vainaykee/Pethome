@@ -1,0 +1,23 @@
+<%--
+    =========================================
+    pet-card.jspf - Ek pet ka card dikhata hai
+    Isse include karne se pehle "pet" naam ka Map hona chahiye (database ki ek row)
+    (index.jsp aur search.jsp dono isi file ko use karte hain)
+    =========================================
+--%>
+<div class="pet-card">
+    <div class="pet-img">
+        <% if (pet.get("photo") != null && !pet.get("photo").toString().isEmpty()) { %>
+            <img src="uploads/<%= Util.safe(pet.get("photo")) %>" alt="<%= Util.safe(pet.get("name")) %>">
+        <% } else { %>
+            <%= Util.petEmoji(pet.get("type")) %>
+        <% } %>
+    </div>
+    <div class="pet-info">
+        <span class="tag"><%= Util.safe(pet.get("type")) %></span>
+        <h3><%= Util.safe(pet.get("name")) %></h3>
+        <p><b>Age:</b> <%= Util.safe(pet.get("age")) %></p>
+        <p><b>Location:</b> <%= Util.safe(pet.get("location")) %></p>
+        <a href="pet.jsp?id=<%= pet.get("id") %>" class="btn">View &amp; Adopt</a>
+    </div>
+</div>

@@ -15,7 +15,7 @@ CREATE TABLE users (
     email      VARCHAR(100) NOT NULL UNIQUE,        -- ek email se ek hi account
     phone      VARCHAR(15)  NOT NULL,
     city       VARCHAR(50)  NOT NULL,
-    password   VARCHAR(255) NOT NULL,               -- password ka hash (asli password nahi)
+    password   VARCHAR(255) NOT NULL,               -- password ka hash (Password.java se bana, asli password nahi)
     role       ENUM('foster', 'seeker', 'admin') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -43,9 +43,9 @@ CREATE TABLE pets (
 --    Foster : foster@pethome.com / foster123
 --    Seeker : seeker@pethome.com / seeker123
 INSERT INTO users (name, email, phone, city, password, role) VALUES
-('Admin',       'admin@pethome.com',  '9999999999', 'Delhi',   '$2y$10$IcfXMepIVMsAsuCk8XisWuJP6BrUeQ09d0N345jLPRpwE.wltvn4e', 'admin'),
-('Riya Sharma', 'foster@pethome.com', '9876543210', 'Delhi',   '$2y$10$bHvvX1v9hv8UakveugKzRORlzeSKJe2WBrZZw9h2VJLSIwqbP9.uq', 'foster'),
-('Aman Verma',  'seeker@pethome.com', '9123456780', 'Lucknow', '$2y$10$jNXlhq7Y4/gDoqktTMys2u0Vv8vnPitDfSaSMXN0EUIZ6u.1qnxFK', 'seeker');
+('Admin',       'admin@pethome.com',  '9999999999', 'Delhi',   '65536:X0dbYGPoDXkVTR7pvEKR5Q==:cTewFQcb2LCuTv1pUm6iIq0TTz08Hg2Qz6fzGGQ8miA=', 'admin'),
+('Riya Sharma', 'foster@pethome.com', '9876543210', 'Delhi',   '65536:6654JIdDqguxDxDx18vi9g==:Iz6tjA7yL0bT2rCCI2yhQ1dueEQbpoNUI3TdGkfmCl8=', 'foster'),
+('Aman Verma',  'seeker@pethome.com', '9123456780', 'Lucknow', '65536:qKQ2/menfTX9hU2fHBo8Dg==:RKKgavnsyGRY/X3AtVuu8++TIdF5ZqRVbHYRJOK+SQM=', 'seeker');
 
 -- 5. Sample pets (sab foster Riya ne post kiye hain, user_id = 2)
 INSERT INTO pets (user_id, name, type, breed, age, age_group, gender, location, about) VALUES

@@ -1,0 +1,62 @@
+<%--
+    =========================================
+    header.jspf - Har page ka upar wala hissa (logo + menu)
+    Use: page mein String pageTitle banao, phir:
+         <%@ include file="/WEB-INF/includes/header.jspf" %>
+    =========================================
+--%>
+<%!
+    // Menu link banane ka chhota method
+    String navLink(String file, String text, String currentPage) {
+        String cls = file.equals(currentPage) ? " class=\"active\"" : "";
+        return "<a href=\"" + file + "\"" + cls + ">" + text + "</a>";
+    }
+%>
+<%
+    // Abhi kaunsa page khula hai (menu mein us link ko highlight karne ke liye)
+    String uri = request.getRequestURI();
+    String currentPage = uri.substring(uri.lastIndexOf('/') + 1);
+    if (currentPage.isEmpty()) currentPage = "index.jsp";
+
+    // Login user ki details session se
+    Integer loginId = (Integer) session.getAttribute("userId");
+    String loginName = (String) session.getAttribute("name");
+    String loginRole = (String) session.getAttribute("role");
+    if (loginRole == null) loginRole = "";
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= Util.safe(pageTitle) %> - PetHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <div class="logo">🐾 PetHome</div>
+        <nav>
+            <%
+            out.print(navLink("index.jsp", "Home", currentPage));
+            out.print(navLink("about.jsp", "About", currentPage));
+            out.print(navLink("search.jsp", "Search Pets", currentPage));
+
+            if (loginId != null) {
+                // Sirf Foster aur Admin pet post kar sakte hain
+                if (loginRole.equals("foster") || loginRole.equals("admin")) {
+                    out.print(navLink("post-pet.jsp", "Post a Pet", currentPage));
+                }
+                // Sirf Admin ko Admin Panel dikhega
+                if (loginRole.equals("admin")) {
+                    out.print(navLink("admin.jsp", "Admin Panel", currentPage));
+                }
+                out.print("<a href=\"logout.jsp\">Logout (" + Util.safe(loginName) + ")</a>");
+            } else {
+                out.print(navLink("login.jsp", "Login", currentPage));
+                out.print(navLink("register.jsp", "Register", currentPage));
+            }
+            %>
+        </nav>
+    </header>

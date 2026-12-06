@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Tomcat settings for this website.
+    allowCasualMultipartParsing="true" lets JSP pages read uploaded files
+    (the pet photo on post-pet.jsp) with request.getPart("photo").
+-->
+<Context allowCasualMultipartParsing="true" />

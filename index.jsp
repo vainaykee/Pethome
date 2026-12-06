@@ -1,25 +1,25 @@
-<?php
-// =========================================
-// index.php - Home Page
-// =========================================
-include "db.php";
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*, pethome.*" %>
+<%
+    // =========================================
+    // index.jsp - Home Page
+    // =========================================
 
-// Database se sabse naye 4 pets lena
-$result = mysqli_query($conn, "SELECT * FROM pets ORDER BY id DESC LIMIT 4");
+    // Database se sabse naye 4 pets lena
+    List<Map<String, Object>> pets = DB.query("SELECT * FROM pets ORDER BY id DESC LIMIT 4");
 
-$pageTitle = "Home";
-include "header.php";
-?>
+    String pageTitle = "Home";
+%>
+<%@ include file="/WEB-INF/includes/header.jspf" %>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="big-emoji">🐶 🐱</div>
         <h1>Find Your New Best Friend</h1>
         <p>Adopt a pet, foster a pet, and give them a loving home.</p>
-        <a href="search.php" class="btn">Search Pets</a>
-        <?php if (!isLoggedIn()) { ?>
-            <a href="register.php" class="btn btn-outline">Join Us</a>
-        <?php } ?>
+        <a href="search.jsp" class="btn">Search Pets</a>
+        <% if (loginId == null) { %>
+            <a href="register.jsp" class="btn btn-outline">Join Us</a>
+        <% } %>
     </section>
 
     <!-- How It Works Section -->
@@ -48,16 +48,13 @@ include "header.php";
     <section class="section">
         <h2>Recently Added Pets</h2>
         <div class="pet-list">
-            <?php
-            // Har row (pet) ke liye ek card dikhana
-            while ($pet = mysqli_fetch_assoc($result)) {
-                include "pet-card.php";
-            }
-            ?>
+            <% for (Map<String, Object> pet : pets) { %>
+                <%@ include file="/WEB-INF/includes/pet-card.jspf" %>
+            <% } %>
         </div>
         <p style="text-align:center; margin-top:20px;">
-            <a href="search.php" class="btn">View All Pets</a>
+            <a href="search.jsp" class="btn">View All Pets</a>
         </p>
     </section>
 
-<?php include "footer.php"; ?>
+<%@ include file="/WEB-INF/includes/footer.jspf" %>

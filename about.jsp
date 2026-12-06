@@ -1,11 +1,11 @@
-<?php
-// =========================================
-// about.php - About Page (sirf jaankari, database ka kaam nahi)
-// =========================================
-include "db.php";
-$pageTitle = "About Us";
-include "header.php";
-?>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*, pethome.*" %>
+<%
+    // =========================================
+    // about.jsp - About Page (sirf jaankari, database ka kaam nahi)
+    // =========================================
+    String pageTitle = "About Us";
+%>
+<%@ include file="/WEB-INF/includes/header.jspf" %>
 
     <div class="page-title">
         <h1>About PetHome</h1>
@@ -42,11 +42,11 @@ include "header.php";
             <ul>
                 <li><b>HTML</b> - structure of the web pages (front-end).</li>
                 <li><b>CSS</b> - design, colors and layout (front-end).</li>
-                <li><b>PHP</b> - server side code: register, login, post pet, search (back-end).</li>
+                <li><b>Java (JSP + JDBC)</b> - server side code: register, login, post pet, search (back-end).</li>
                 <li><b>MySQL</b> - database to store users and pets (back-end).</li>
-                <li><b>XAMPP</b> - to run Apache server and MySQL on the computer.</li>
+                <li><b>Apache Tomcat</b> - server that runs the Java (JSP) pages.</li>
             </ul>
         </div>
     </section>
 
-<?php include "footer.php"; ?>
+<%@ include file="/WEB-INF/includes/footer.jspf" %>
