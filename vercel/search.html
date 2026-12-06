@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Pets - PetHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="search">
+
+    <!-- Header / Navigation Bar (app.js login ke hisaab se menu banata hai) -->
+    <header id="site-header"><div class="logo">🐾 PetHome</div><nav></nav></header>
+
+    <main>
+    <div class="page-title">
+        <h1>Search Pets</h1>
+        <p>Use the filters to find the right pet for you</p>
+    </div>
+
+    <section class="section">
+        <!-- Filter Box (GET method: filters URL mein dikhte hain) -->
+        <form class="filter-box" action="search.html" method="get">
+            <div class="filter-item">
+                <label for="petType">Pet Type</label>
+                <select id="petType" name="type">
+                    <option value="">All</option>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="petAge">Age</label>
+                <select id="petAge" name="age">
+                    <option value="">Any Age</option>
+                    <option value="baby">Below 1 Year</option>
+                    <option value="young">1 - 3 Years</option>
+                    <option value="adult">Above 3 Years</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="petLocation">Location</label>
+                <select id="petLocation" name="location">
+                    <option value="">All Cities</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <button type="submit" class="btn">🔍 Search</button>
+                <a href="search.html" class="btn btn-outline">Reset</a>
+            </div>
+        </form>
+
+        <p class="result-count" id="resultCount"></p>
+
+        <p class="no-result" id="noResult" style="display:none">😿 Sorry, no pet found. Try other filters.</p>
+
+        <!-- Pet Results -->
+        <div class="pet-list" id="results"></div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PetHome | Made by BCA 2nd Year Student</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

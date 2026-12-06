@@ -25,6 +25,17 @@ A simple pet adoption website (BCA 2nd year project).
 > The pages are `.jsp` files, so double-clicking them will NOT work. Always open them through `http://localhost:8080/...`.
 > If your MySQL root user has a password, write it in `WEB-INF/src/pethome/DB.java` and compile again (see below).
 
+## Put it live on Vercel (online demo copy)
+Vercel cannot run Java, so the `vercel/` folder has a **static copy** of the same website
+(same pages and design) where JavaScript does the work and the browser's **localStorage** acts as the database.
+The Java (JSP) project above is not changed.
+
+1. Sign in at `vercel.com` with GitHub → **Add New… → Project** → **Import** the `Pethome` repo (branch `main`).
+2. Do not change any setting (`vercel.json` already tells Vercel to publish the `vercel/` folder) → **Deploy**.
+3. The site is live at `https://pethome-xxxx.vercel.app/` in about a minute. Demo accounts are the same.
+
+Note: in this copy every visitor's data (new users, posted pets) is saved only in their own browser.
+
 ## Put it live on the internet (Render.com + Aiven MySQL, free)
 Vercel cannot run Java (JSP/Tomcat), so the website is hosted on **Render** (runs the `Dockerfile`)
 and the database on **Aiven** (free online MySQL).
@@ -79,6 +90,7 @@ Then restart Tomcat.
 | `post-pet.jsp` | Foster posts a pet (with photo) and can delete their own posts |
 | `admin.jsp` | Admin panel – counts, all users, all pets, delete user / pet |
 | `style.css` | Design of all pages |
+| `vercel/`, `vercel.json` | Static JavaScript copy of the website for Vercel hosting |
 | `Dockerfile`, `render.yaml` | Settings to put the website live on Render.com |
 | `uploads/` | Pet photos uploaded by fosters are saved here |
 

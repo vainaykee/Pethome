@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - PetHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+    <!-- Header / Navigation Bar (app.js login ke hisaab se menu banata hai) -->
+    <header id="site-header"><div class="logo">🐾 PetHome</div><nav></nav></header>
+
+    <main>
+    <div class="page-title">
+        <h1>🛡️ Admin Panel</h1>
+        <p id="welcome"></p>
+    </div>
+
+    <section class="section">
+
+        <div id="message"></div>
+
+        <!-- Stats boxes -->
+        <div class="features">
+            <div class="feature-box"><div class="icon">👥</div><h3 id="totalUsers"></h3><p>Total Users</p></div>
+            <div class="feature-box"><div class="icon">🏠</div><h3 id="totalFosters"></h3><p>Fosters</p></div>
+            <div class="feature-box"><div class="icon">🔍</div><h3 id="totalSeekers"></h3><p>Seekers</p></div>
+            <div class="feature-box"><div class="icon">🐾</div><h3 id="totalPets"></h3><p>Pets Posted</p></div>
+        </div>
+
+        <!-- Users table -->
+        <h2 style="margin-top:40px;">All Users</h2>
+        <table class="data-table" id="usersTable"></table>
+
+        <!-- Pets table -->
+        <h2 style="margin-top:40px;">All Pet Posts</h2>
+        <table class="data-table" id="petsTable"></table>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 PetHome | Made by BCA 2nd Year Student</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
