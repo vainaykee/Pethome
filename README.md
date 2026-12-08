@@ -55,6 +55,7 @@ Uploaded photos are stored on the server's temporary disk and are lost when Rend
 
 ## Compile the Java classes (only if you change a .java file)
 The compiled `.class` files are already in `WEB-INF/classes`, so this step is not needed to run the project.
+Double-click **`compile.bat`** (Windows) or run `./compile.sh` (Linux/Mac). It runs:
 ```
 javac --release 11 -encoding UTF-8 -d WEB-INF/classes WEB-INF/src/pethome/*.java
 ```
