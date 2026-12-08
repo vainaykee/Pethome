@@ -27,6 +27,12 @@ async function hashPassword(password) {
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Date ko aasan format mein dikhana, jaise "08 Dec 2026"
+function formatDate(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+}
+
 // URL se value lena (jaise search.html?type=Dog)
 function param(name) {
     return new URLSearchParams(location.search).get(name) || "";
@@ -49,7 +55,7 @@ async function setupData() {
         { id: 3, name: "Aman Verma",  email: "seeker@pethome.com", phone: "9123456780", city: "Lucknow", role: "seeker", password: await hashPassword("seeker123") }
     ]);
     const p = (id, name, type, breed, age, age_group, gender, location, about) =>
-        ({ id, user_id: 2, name, type, breed, age, age_group, gender, location, photo: "", about });
+        ({ id, user_id: 2, name, type, breed, age, age_group, gender, location, photo: "", about, created_at: new Date().toISOString() });
     save("ph_pets", [
         p(1, "Moti",  "Dog",   "Indie",           "3 Years",  "young", "Male",   "Pune",    "Indie dog, very loyal."),
         p(2, "Bunny", "Other", "Rabbit",          "1 Year",   "young", "Female", "Mumbai",  "Small rabbit, eats carrots."),
@@ -117,10 +123,18 @@ const pages = {
     home() {
         const pets = getPets().sort((a, b) => b.id - a.id).slice(0, 4);
         document.getElementById("recentPets").innerHTML = pets.map(petCard).join("");
+
+        // Ginti: kitne pets, cities aur fosters
+        const all = getPets();
+        document.getElementById("petCount").textContent = all.length;
+        document.getElementById("cityCount").textContent = new Set(all.map(p => p.location)).size;
+        document.getElementById("fosterCount").textContent = getUsers().filter(u => u.role === "foster").length;
         if (currentUser()) document.getElementById("joinBtn").remove();
     },
 
     about() {},
+
+    notFound() {},
 
     // Registration
     register() {
@@ -211,6 +225,7 @@ const pages = {
             <table class="detail-table">
                 ${row("Type", pet.type)}${row("Breed", pet.breed)}${row("Age", pet.age)}
                 ${row("Gender", pet.gender)}${row("Location", pet.location)}${row("About", pet.about)}
+                ${pet.created_at ? row("Posted On", formatDate(pet.created_at)) : ""}
             </table>
             <h3 style="margin-top:20px; color:#c4621c;">📞 Contact Foster to Adopt</h3>
             ${contact}
@@ -267,7 +282,8 @@ const pages = {
 
             const pets = getPets();
             pets.push({ id: nextId(pets), user_id: user.id, name, type: f.type.value, breed: f.breed.value.trim(), age,
-                        age_group: f.age_group.value, gender: f.gender.value, location: loc, photo, about: f.about.value.trim() });
+                        age_group: f.age_group.value, gender: f.gender.value, location: loc, photo, about: f.about.value.trim(),
+                        created_at: new Date().toISOString() });
             try {
                 save("ph_pets", pets);
             } catch (err) {
