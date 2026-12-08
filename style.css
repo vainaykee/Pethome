@@ -525,3 +525,12 @@ footer {
     font-size: 14px;
     color: #666;
 }
+
+/* ---------- Mobile: bade tables side mein scroll ho (Admin / My Posted Pets) ---------- */
+@media (max-width: 700px) {
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
