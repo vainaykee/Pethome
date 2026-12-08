@@ -35,7 +35,8 @@ CREATE TABLE pets (
     about      TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     -- Foreign key: user delete ho to uske pets bhi delete ho jaayein
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_search (type, age_group, location)    -- search filter jaldi chalane ke liye
 );
 
 -- 4. Sample users (demo ke liye)
