@@ -46,6 +46,7 @@
                 <tr><th>Gender</th>   <td><%= Util.safe(pet.get("gender")) %></td></tr>
                 <tr><th>Location</th> <td><%= Util.safe(pet.get("location")) %></td></tr>
                 <tr><th>About</th>    <td><%= Util.safe(pet.get("about")) %></td></tr>
+                <tr><th>Posted On</th><td><%= Util.formatDate(pet.get("created_at")) %></td></tr>
             </table>
 
             <h3 style="margin-top:20px; color:#c4621c;">📞 Contact Foster to Adopt</h3>

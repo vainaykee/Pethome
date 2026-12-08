@@ -50,4 +50,16 @@ public class Util {
             return 0;
         }
     }
+
+    // Database ki date ko aasan format mein dikhana, jaise "08 Dec 2026"
+    public static String formatDate(Object value) {
+        if (value == null) return "";
+        if (value instanceof java.time.LocalDateTime) {
+            return ((java.time.LocalDateTime) value).format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy"));
+        }
+        if (value instanceof java.util.Date) {
+            return new java.text.SimpleDateFormat("dd MMM yyyy").format((java.util.Date) value);
+        }
+        return value.toString();
+    }
 }
