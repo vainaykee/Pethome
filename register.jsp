@@ -51,6 +51,10 @@
         }
     }
 
+    // Error aaya ho to user ka bhara hua data form mein wapas dikhana (dobara na likhna pade)
+    String old = error.isEmpty() ? "" : "keep";
+    String oldRole = old.isEmpty() ? "" : Util.clean(request.getParameter("role"));
+
     String pageTitle = "Register";
 %>
 <%@ include file="/WEB-INF/includes/header.jspf" %>
@@ -70,22 +74,22 @@
 
             <label>Register As</label>
             <div class="role-options">
-                <label><input type="radio" name="role" value="foster" required> 🏠 Foster</label>
-                <label><input type="radio" name="role" value="seeker"> 🔍 Seeker</label>
-                <label><input type="radio" name="role" value="admin"> 🛡️ Admin</label>
+                <label><input type="radio" name="role" value="foster" <%= oldRole.equals("foster") ? "checked" : "" %> required> 🏠 Foster</label>
+                <label><input type="radio" name="role" value="seeker" <%= oldRole.equals("seeker") ? "checked" : "" %>> 🔍 Seeker</label>
+                <label><input type="radio" name="role" value="admin" <%= oldRole.equals("admin") ? "checked" : "" %>> 🛡️ Admin</label>
             </div>
 
             <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            <input type="text" id="name" name="name" value="<%= old.isEmpty() ? "" : Util.safe(request.getParameter("name")) %>" placeholder="Enter your name" required>
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <input type="email" id="email" name="email" value="<%= old.isEmpty() ? "" : Util.safe(request.getParameter("email")) %>" placeholder="Enter your email" required>
 
             <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="10 digit phone number" pattern="[0-9]{10}" required>
+            <input type="tel" id="phone" name="phone" value="<%= old.isEmpty() ? "" : Util.safe(request.getParameter("phone")) %>" placeholder="10 digit phone number" pattern="[0-9]{10}" required>
 
             <label for="city">City</label>
-            <input type="text" id="city" name="city" placeholder="Enter your city" required>
+            <input type="text" id="city" name="city" value="<%= old.isEmpty() ? "" : Util.safe(request.getParameter("city")) %>" placeholder="Enter your city" required>
 
             <label for="password">Password</label>
             <input type="password" id="password" name="password" placeholder="Minimum 6 characters" minlength="6" required>
