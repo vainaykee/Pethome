@@ -68,6 +68,16 @@
         <p class="small-text" style="font-size:13px; color:#777;">
             Your role (Foster / Seeker / Admin) is taken from your account automatically.
         </p>
+
+        <!-- Demo accounts (college presentation mein jaldi login karne ke liye) -->
+        <div class="demo-box">
+            <b>Demo accounts</b>
+            <table>
+                <tr><td>Admin</td><td>admin@pethome.com</td><td>admin123</td></tr>
+                <tr><td>Foster</td><td>foster@pethome.com</td><td>foster123</td></tr>
+                <tr><td>Seeker</td><td>seeker@pethome.com</td><td>seeker123</td></tr>
+            </table>
+        </div>
     </div>
 
 <%@ include file="/WEB-INF/includes/footer.jspf" %>
