@@ -85,6 +85,14 @@
     // ---------- C. Is user ke posted pets lena ----------
     List<Map<String, Object>> myPets = DB.query("SELECT * FROM pets WHERE user_id = ? ORDER BY id DESC", userId);
 
+    // Error aaya ho to bhara hua data form mein wapas dikhana
+    Map<String, String> keep = new HashMap<>();
+    if (!error.isEmpty()) {
+        for (String f : new String[] {"petName", "type", "breed", "age", "age_group", "gender", "location", "about"}) {
+            keep.put(f, Util.clean(request.getParameter(f)));
+        }
+    }
+
     String pageTitle = "Post a Pet";
 %>
 <%@ include file="/WEB-INF/includes/header.jspf" %>
@@ -103,44 +111,44 @@
         <form action="post-pet.jsp" method="post" enctype="multipart/form-data">
 
             <label for="petName">Pet Name</label>
-            <input type="text" id="petName" name="petName" placeholder="Eg. Bruno" required>
+            <input type="text" id="petName" name="petName" value="<%= Util.safe(keep.get("petName")) %>" placeholder="Eg. Bruno" required>
 
             <label for="type">Pet Type</label>
             <select id="type" name="type" required>
                 <option value="">-- Select --</option>
-                <option value="Dog">Dog</option>
-                <option value="Cat">Cat</option>
-                <option value="Other">Other</option>
+                <option value="Dog" <%= "Dog".equals(keep.get("type")) ? "selected" : "" %>>Dog</option>
+                <option value="Cat" <%= "Cat".equals(keep.get("type")) ? "selected" : "" %>>Cat</option>
+                <option value="Other" <%= "Other".equals(keep.get("type")) ? "selected" : "" %>>Other</option>
             </select>
 
             <label for="breed">Breed</label>
-            <input type="text" id="breed" name="breed" placeholder="Eg. Labrador">
+            <input type="text" id="breed" name="breed" value="<%= Util.safe(keep.get("breed")) %>" placeholder="Eg. Labrador">
 
             <label for="age">Age</label>
-            <input type="text" id="age" name="age" placeholder="Eg. 2 Years or 6 Months" required>
+            <input type="text" id="age" name="age" value="<%= Util.safe(keep.get("age")) %>" placeholder="Eg. 2 Years or 6 Months" required>
 
             <label for="age_group">Age Group (used in search filter)</label>
             <select id="age_group" name="age_group" required>
                 <option value="">-- Select --</option>
-                <option value="baby">Below 1 Year</option>
-                <option value="young">1 - 3 Years</option>
-                <option value="adult">Above 3 Years</option>
+                <option value="baby" <%= "baby".equals(keep.get("age_group")) ? "selected" : "" %>>Below 1 Year</option>
+                <option value="young" <%= "young".equals(keep.get("age_group")) ? "selected" : "" %>>1 - 3 Years</option>
+                <option value="adult" <%= "adult".equals(keep.get("age_group")) ? "selected" : "" %>>Above 3 Years</option>
             </select>
 
             <label for="gender">Gender</label>
             <select id="gender" name="gender">
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
+                <option value="Male" <%= "Male".equals(keep.get("gender")) ? "selected" : "" %>>Male</option>
+                <option value="Female" <%= "Female".equals(keep.get("gender")) ? "selected" : "" %>>Female</option>
             </select>
 
             <label for="location">Location (City)</label>
-            <input type="text" id="location" name="location" placeholder="Eg. Delhi" required>
+            <input type="text" id="location" name="location" value="<%= Util.safe(keep.get("location")) %>" placeholder="Eg. Delhi" required>
 
             <label for="photo">Pet Photo (optional)</label>
             <input type="file" id="photo" name="photo" accept="image/*">
 
             <label for="about">About the Pet</label>
-            <textarea id="about" name="about" rows="4" placeholder="Write something about the pet"></textarea>
+            <textarea id="about" name="about" rows="4" placeholder="Write something about the pet"><%= Util.safe(keep.get("about")) %></textarea>
 
             <button type="submit" class="btn">Post Pet</button>
         </form>
