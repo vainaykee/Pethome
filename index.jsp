@@ -7,6 +7,11 @@
     // Database se sabse naye 4 pets lena
     List<Map<String, Object>> pets = DB.query("SELECT * FROM pets ORDER BY id DESC LIMIT 4");
 
+    // Chhoti ginti dikhane ke liye (home page pe)
+    int petCount    = DB.count("SELECT COUNT(*) FROM pets");
+    int cityCount   = DB.count("SELECT COUNT(DISTINCT location) FROM pets");
+    int fosterCount = DB.count("SELECT COUNT(*) FROM users WHERE role = 'foster'");
+
     String pageTitle = "Home";
 %>
 <%@ include file="/WEB-INF/includes/header.jspf" %>
@@ -20,6 +25,13 @@
         <% if (loginId == null) { %>
             <a href="register.jsp" class="btn btn-outline">Join Us</a>
         <% } %>
+    </section>
+
+    <!-- Numbers Section (database se ginti) -->
+    <section class="stats">
+        <div><b><%= petCount %></b><span>Pets waiting for a home</span></div>
+        <div><b><%= cityCount %></b><span>Cities</span></div>
+        <div><b><%= fosterCount %></b><span>Fosters</span></div>
     </section>
 
     <!-- How It Works Section -->
