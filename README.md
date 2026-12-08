@@ -1,6 +1,6 @@
 # 🐾 PetHome - Pet Adoption Website
 
-A simple pet adoption website (BCA 3nd year project).
+A simple pet adoption website (BCA 3rd year project).
 
 - **Front-end:** HTML, CSS
 - **Back-end:** Java (JSP + JDBC)
