@@ -28,4 +28,14 @@
         <location>/error.jsp</location>
     </error-page>
 
+
+    <!-- Saari JSP aur include (.jspf) files UTF-8 mein padhna, taaki emoji (🐾) sahi dikhe -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
 </web-app>
