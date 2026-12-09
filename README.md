@@ -94,6 +94,8 @@ Then restart Tomcat.
 | `vercel/`, `vercel.json` | Static JavaScript copy of the website for Vercel hosting |
 | `Dockerfile`, `render.yaml` | Settings to put the website live on Render.com |
 | `uploads/` | Pet photos uploaded by fosters are saved here |
+| `docs/PetHome_Complete_Details_Hinglish.pdf` | Full Hinglish explanation: development steps, every table and column, every query, JDBC connection, each page |
+| `docs/PetHome_Voiceover_Hinglish.mp3` | Hinglish voiceover (about 20 minutes) explaining the whole website |
 
 ## Database tables
 **users** – id, name, email, phone, city, password, role (foster / seeker / admin), created_at
