@@ -2,6 +2,8 @@
 
 A simple pet adoption website (BCA 3rd year project).
 
+**Live site:** https://pethome-sage.vercel.app
+
 - **Front-end:** HTML, CSS
 - **Back-end:** Java (JSP + JDBC)
 - **Database:** MySQL
